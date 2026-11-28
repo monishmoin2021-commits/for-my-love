@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>For You, Aliza ❤️ — From Monish</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SCREEN 1: CORNER SLINGSHOT BOW & GLOWING HEART -->
+  <section id="screen-1" class="screen active bg-cream-pink">
+    <p id="s1-sub" class="subtitle">someone made this, just for you</p>
+
+    <!-- 3D Glossy Pink Heart -->
+    <div id="target-heart" class="glossy-heart">
+      <svg viewBox="0 0 100 90" width="95" height="85">
+        <defs>
+          <radialGradient id="heartGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#ffb3c6"/>
+            <stop offset="45%" stop-color="#ff4d88"/>
+            <stop offset="100%" stop-color="#c9184a"/>
+          </radialGradient>
+        </defs>
+        <path d="M50 82 C20 62 5 42 5 25 C5 12 16 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C84 4 95 12 95 25 C95 42 80 62 50 82 Z" fill="url(#heartGrad)"/>
+      </svg>
+    </div>
+
+    <!-- Heart Burst Particles -->
+    <div id="burst-container"></div>
+
+    <!-- Result after arrow hits heart -->
+    <div id="arrow-result" class="hidden">
+      <h1 class="serif-title">Still you. Always you.</h1>
+      <p class="signature">— Aliza</p>
+      <button class="next-link" onclick="goToScreen(2)">click to continue →</button>
+    </div>
+
+    <!-- Bottom-Left Slingshot Bow Canvas -->
+    <canvas id="bowCanvas" width="320" height="320"></canvas>
+    <p id="s1-hint" class="hint bottom-hint">PULL & LET GO</p>
+  </section>
+
+  <!-- SCREEN 2: I LOVE YOU BANNER -->
+  <section id="screen-2" class="screen bg-deep-rose">
+    <div class="grid-overlay"></div>
+    <p class="light-sub fade-up-1">this one is for you...</p>
+    <h1 class="script-huge fade-up-2">I Love You</h1>
+    <div class="glow-line"></div>
+    <p class="light-italic fade-up-3">to the best thing that ever happened to me</p>
+    <button class="btn-white fade-up-3" onclick="goToScreen(3)">Continue →</button>
+  </section>
+
+  <!-- SCREEN 3: GROWING BLOOMING HEART TREE -->
+  <section id="screen-3" class="screen bg-peach-glow">
+    <div class="tree-layout">
+      <div class="tree-text">
+        <p class="small-muted">made for you, by hand</p>
+        <h2 class="bold-red">I love you</h2>
+        <p class="small-muted">and every ordinary day with you</p>
+        <button id="btn-after-tree" class="btn-pink hidden" onclick="goToScreen(4)">Open Your Gift →</button>
+      </div>
+      <div class="tree-container">
+        <canvas id="treeCanvas" width="360" height="400"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: GIFT BOX & FULL-SCREEN ROSE BLOOM -->
+  <section id="screen-4" class="screen bg-warm-cream">
+    <div id="gift-box" class="gift-box" onclick="triggerRoses()">
+      <svg width="90" height="90" viewBox="0 0 100 100" class="sketch-gift">
+        <rect x="20" y="42" width="60" height="45" rx="4" fill="#ffc2d1" stroke="#b83358" stroke-width="3"/>
+        <rect x="15" y="30" width="70" height="14" rx="3" fill="#ff8fab" stroke="#b83358" stroke-width="3"/>
+        <line x1="50" y1="30" x2="50" y2="87" stroke="#b83358" stroke-width="4"/>
+        <path d="M50 30 C35 10, 20 22, 50 30 C80 22, 65 10, 50 30" fill="#ff8fab" stroke="#b83358" stroke-width="3"/>
+      </svg>
+      <h2 class="script-med">For you, Aliza</h2>
+      <p class="hint">[tap to open]</p>
+    </div>
+    <div id="rose-container"></div>
+  </section>
+
+  <!-- SCREEN 5: COUPLE ILLUSTRATION & 8 FLYING POLAROIDS -->
+  <section id="screen-5" class="screen bg-warm-cream">
+    <div class="polaroid-stage">
+      <div id="polaroid-ring" class="polaroid-ring"></div>
+      <div class="center-couple">
+        <h2 class="serif-title">From me to you.</h2>
+        <p class="small-muted">This is how much I love you.</p>
+        <!-- Cute Couple SVG Illustration -->
+        <svg width="110" height="100" viewBox="0 0 120 110" class="couple-svg">
+          <circle cx="45" cy="42" r="16" fill="#f4cbb2"/>
+          <path d="M29 38 C29 22, 61 22, 61 38 Z" fill="#4a312c"/>
+          <path d="M25 85 C25 62, 65 62, 65 85 Z" fill="#a9927d"/>
+          <circle cx="75" cy="46" r="15" fill="#f7d6bf"/>
+          <path d="M60 44 C60 24, 92 24, 92 58 L86 58 L86 44 Z" fill="#3d2522"/>
+          <path d="M56 85 C56 64, 94 64, 94 85 Z" fill="#e5989b"/>
+          <text x="53" y="22" font-size="16">❤️</text>
+        </svg>
+        <h3 class="script-med mt-10">See what Monish built for you</h3>
+        <button class="btn-pink" onclick="goToScreen(6)">Tap anywhere to go on →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 6: SECRET DOOR -->
+  <section id="screen-6" class="screen bg-dark-plum">
+    <p class="gold-tag">MADE BY MONISH, JUST FOR YOU</p>
+    <h2 class="door-heading">Monish built you a <span>secret.</span></h2>
+    <div class="door-frame" onclick="openSecretDoor()">
+      <div id="door-panel" class="door-panel">
+        <div class="door-badge">For Aliza's eyes only<br><small>tap to unlock</small></div>
+        <div class="door-knob"></div>
+      </div>
+      <div class="door-inside">
+        <h3 class="script-med dark-text">Come in, Aliza...</h3>
+        <p class="tiny-dark">4 rooms full of us wait inside.</p>
+      </div>
+    </div>
+    <p class="hint light-hint">TAP THE DOOR TO ENTER</p>
+  </section>
+
+  <!-- SCREEN 7: ROOM 1 - SINGLE SCRATCH CARD -->
+  <section id="screen-7" class="screen bg-soft-blush">
+    <span class="room-tag">ROOM 1 · SCRATCH TO REVEAL</span>
+    <h2 class="serif-title">Our <span>firsts</span></h2>
+    <p class="small-muted">Rub your finger across the gold card to see it.</p>
+
+   <div class="scratch-wrapper">
+      <img id="scratch-img" src="photo1.jpeg" alt="Our Memory" />
+      <canvas id="scratchCanvas" width="270" height="270"></canvas>
+    </div>
+    <p class="caption-text">First time I saw you — couldn't take my eyes off you ❤️</p>
+
+    <button class="btn-pink" onclick="goToScreen(8)">Keep looking →</button>
+  </section>
+
+  <!-- SCREEN 8: ROOM 2 - SLIDING PHOTO PUZZLE -->
+  <section id="screen-8" class="screen bg-soft-blush">
+    <span class="room-tag">ROOM 2 · PUT US BACK TOGETHER</span>
+    <h2 class="serif-title">This photo fell <span>apart.</span></h2>
+    <p class="small-muted">Nine pieces. Tap a tile next to the empty space to slide it.</p>
+
+    <div id="puzzle-board" class="puzzle-board"></div>
+    <p id="puzzle-status" class="small-muted mt-10">Moves: <span id="move-count">0</span> · Time: <span id="puzzle-timer">0</span>s</p>
+    <p id="puzzle-solved-msg" class="solved-msg hidden"></p>
+
+    <div class="row-btns">
+      <button class="btn-outline" onclick="initPuzzle()">Shuffle</button>
+      <button class="btn-pink" onclick="goToScreen(9)">Next room →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 9: ROOM 3 - ANIMATED ENVELOPE, LOVE LETTER & VOICE NOTE -->
+  <!-- SCREEN 9: ROOM 3 - ANIMATED ENVELOPE & LOVE LETTER -->
+  <section id="screen-9" class="screen bg-soft-blush">
+    <span class="room-tag">ROOM 3 · THE READING ROOM</span>
+    <h2 id="letter-heading" class="serif-title">A letter, sealed just for <span>Aliza</span></h2>
+
+    <div id="envelope-wrapper" class="envelope-wrapper" onclick="openLetter()">
+      <div class="envelope-body">
+        <div id="env-flap" class="envelope-flap"></div>
+        <div id="wax-seal" class="wax-seal">❤️</div>
+      </div>
+      <p class="hint" style="color:#7d5660; margin-top:16px;">TAP THE SEAL TO OPEN IT</p>
+    </div>
+
+    <div id="letter-paper" class="letter-paper hidden">
+      <p>Hey love ❤️</p>
+      <p>I don't think I tell you this enough, but meeting you has been one of the best things that's ever happened to me.</p>
+      <p>Thank you for being patient with me, making me laugh, listening to my endless talks, and loving me even on the days I'm difficult. 🥺</p>
+      <p>No matter how busy life gets, I hope you always remember one thing... you'll always be my favorite person. 🫶</p>
+      <p>I love you mera pyara baccha more than words can ever explain. 🩷</p>
+      <p class="letter-sign">Love You Baccha 😊<br>— Monish</p>
+
+      <button class="btn-pink" style="width:100%;" onclick="goToScreen(10)">One last room →</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 10: ROOM 4 - OUR PROMISES & CONFETTI -->
+  <section id="screen-10" class="screen bg-soft-blush">
+    <span class="room-tag">ROOM 4 · OUR PROMISES</span>
+    <h2 class="serif-title">Tick the ones you'll <span>hold me to</span></h2>
+
+    <div class="promise-card">
+      <p class="promise-header">OUR PROMISES</p>
+      <label class="promise-item"><input type="checkbox" onchange="updatePromises()"> Never go to bed angry.</label>
+      <label class="promise-item"><input type="checkbox" onchange="updatePromises()"> Say the hard things gently.</label>
+      <label class="promise-item"><input type="checkbox" onchange="updatePromises()"> Always share the last bite.</label>
+      <label class="promise-item"><input type="checkbox" onchange="updatePromises()"> Choose you again, every ordinary morning.</label>
+      <label class="promise-item"><input type="checkbox" onchange="updatePromises()"> Put you first. Every time.</label>
+      <div id="official-stamp" class="official-stamp hidden">OFFICIALLY<br>PROMISED</div>
+    </div>
+
+    <button id="official-btn" class="btn-pink" onclick="makeOfficial()">Tick every promise (0/5)</button>
+    <button id="final-next-btn" class="btn-outline hidden" style="margin-top: 14px;" onclick="goToScreen(11)">One last surprise →</button>
+    <div id="confetti-container"></div>
+  </section>
+
+  <!-- SCREEN 11: FINAL GRAND LOVE SCREEN -->
+  <section id="screen-11" class="screen bg-pink-finale">
+    <div class="finale-box">
+      <h1 class="finale-title">I Loooove Youuuuuu<br>Sooo Muchhh Mera Baccha</h1>
+      <div class="finale-emojis">😊🥰🥹💖</div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
